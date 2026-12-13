@@ -14,72 +14,47 @@ npm install
 npm run dev        # open the printed URL in your browser
 ```
 
-Other commands:
+**Full guide:** [docs/BUILD.md](docs/BUILD.md) covers tests and checks, the production web build and hosting, the Android debug build (install, on-device debugging), the signed Android release (APK + Play Store bundle), the app icon and troubleshooting.
+
+| I want to… | Command |
+|------------|---------|
+| play in the browser | `npm run dev` |
+| run the tests | `npx vitest run` |
+| build the website | `npm run build` → `dist/` |
+| build the Android debug APK | `npm run android:build` (needs JDK 21 + Android SDK, see the guide) |
+| build a signed Android release | `npm run android:release` (needs a signing key, see the guide) |
+| add a new game | `npm run new:game -- <id> "<Name>"` |
+
+## Games
+
+| Game | What you do | What it trains |
+|------|-------------|----------------|
+| **Long Number** | Memorize one long number, then type it back | Chunking, memory-palace placement |
+| **Number Flash** | A short number flashes; it grows as you improve | Digit span |
+| **License Plates** | Memorize realistic plates (Romania; more countries pluggable) | Mixed letter/digit chunks |
+| **Maze** | See a maze with spikes, then type the route (WASD / 1234) | Spatial memory, routes |
+| **Card Match** | Find the pairs in the fewest moves | Spatial location memory |
+| **Deck Memory** | Memorize shuffled playing cards, then rebuild the order | Card sequences (PAO + palace) |
+| **N-Back** | Press when the item matches the one N steps back | Working memory |
+| **Memory Grid** | A pattern lights up on a grid; tap it back | Visual-spatial patterns |
+| **Sequence** | Colours and tones in a sequence that grows by one each step | Sequence span |
+| **Kim's Game** | A tray of objects appears, then hides; name them all or spot the missing one | Rapid visual encoding |
+| **Quick Math** | Timed sprint of + − × ÷ mod problems | Working memory under load |
+| **Names & Faces** | Study faces with their names, then name every face | Linking names to faces |
+
+Plus **Major System flashcards** (your own number → word decks, CSV/JSON import), a **Stats** page with session summaries, day streaks and trend lines, and an **Android app** (Capacitor).
+
+Not done yet: a visual polish pass.
+
+## Add a game
+
+Games plug themselves in. There's no list to edit:
 
 ```bash
-npm run test:unit  # run the tests (watch mode; add -- --run for a single run)
-npm run build      # production build into dist/
-npm run lint       # lint and auto-fix
+npm run new:game -- word-list "Word List"   # creates src/games/word-list/, already on the home menu
 ```
 
-## Android app
-
-The same app runs on Android through [Capacitor](https://capacitorjs.com/).
-
-You need **JDK 21** and the **Android SDK** (platform 36, build-tools 36). The easiest way to get them is Android Studio. Without it:
-
-```bash
-export JAVA_HOME=/path/to/jdk-21
-export ANDROID_HOME=$HOME/Android/Sdk          # with cmdline-tools/latest inside
-$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
-echo "sdk.dir=$ANDROID_HOME" > android/local.properties
-```
-
-Build and install:
-
-```bash
-npm run android:build                          # → android/app/build/outputs/apk/debug/app-debug.apk
-adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-```
-
-On Linux you can test with [Waydroid](https://waydro.id/): `waydroid session start`, then `waydroid app install android/app/build/outputs/apk/debug/app-debug.apk`.
-
-### Release build
-
-1. Create your signing key once, and keep it (and its passwords) safe and backed up. Every update must be signed with the same key:
-   ```bash
-   keytool -genkeypair -v -keystore ~/keys/memorizethis.jks -alias memorizethis -keyalg RSA -keysize 2048 -validity 10000
-   ```
-2. Copy `android/keystore.properties.example` to `android/keystore.properties` (git-ignored) and fill it in.
-3. Raise `versionCode` (an integer that goes up every release) and `versionName` in `android/app/build.gradle`.
-4. Build:
-   ```bash
-   npm run android:release
-   # android/app/build/outputs/apk/release/app-release.apk     → install or share directly
-   # android/app/build/outputs/bundle/release/app-release.aab  → upload to Google Play
-   ```
-
-Without `keystore.properties` the release build is produced unsigned (`app-release-unsigned.apk`).
-
-## Roadmap
-
-- [x] Skeleton (vibe-coded mockup, 01/10/2026)
-- [x] Rewrite: Vue 3 + TypeScript foundation (shared timer, scoring, difficulty, storage, sessions)
-- [x] **Long Number** — memorize one long number, then type it back
-- [x] **Number Flash** — a short number flashes, gets longer as you improve
-- [x] **License Plates** — memorize realistic plates (Romania first)
-- [x] **Maze** — memorize a maze with spikes, then type the route (WASD / 1234)
-- [x] **Card Match** — find the pairs in the fewest moves
-- [x] **Major System Flashcards** — your own number→word decks (CSV/JSON import)
-- [x] **Deck Memory** — memorize shuffled playing cards, then rebuild the order (Speed Cards)
-- [x] **N-Back** — press when the item matches the one N steps back (positions, digits, or both)
-- [x] **Memory Grid** — a pattern lights up on a grid; tap it back from memory
-- [x] **Quick Math** — timed sprint of + − × ÷ mod problems
-- [x] **Names & Faces** — study faces with their names, then name every face (Romanian names; more countries pluggable)
-- [x] Stats page and session summary (day streak, time per game, daily trend lines)
-- [x] Android app (Capacitor) — debug APK
-- [x] Logo / app icon (`assets/icon/foreground.svg`, regenerate with `scripts/make-icons.sh`)
-- [ ] Visual polish pass
+You get a small working game (logic, tests, screen) to replace with your own. Details: [docs/BUILD.md § Adding a game](docs/BUILD.md#7-adding-a-game) and `.claude/skills/add-minigame/SKILL.md`.
 
 ## Flashcard file format
 

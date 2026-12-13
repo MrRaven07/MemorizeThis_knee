@@ -21,6 +21,8 @@ npm run build            # type-check + production build to dist/
 npm run new:game -- <id> "<Name>"   # scaffold a new game (scripts/new-game.mjs)
 ```
 
+Building and running everything (web, Android debug/release, signing, troubleshooting): `docs/BUILD.md`.
+
 A task is done only when `npx vitest run && npm run type-check && npm run lint && npm run build` is all green.
 
 ## Layout
