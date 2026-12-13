@@ -2,7 +2,9 @@ import type { AsyncComponentLoader } from 'vue'
 
 /**
  * The contract every minigame implements. A game is a folder in src/games/<id>/
- * whose index.ts exports a GameModule, listed in src/games/registry.ts.
+ * whose index.ts has `export default defineGame({ ... })`. The registry finds
+ * it automatically (src/games/registry.ts) — no other file needs editing.
+ * Scaffold a new one with `npm run new:game -- <id> "<Name>"`.
  *
  * The game's Vue component receives `settings` (a snapshot for the round) and
  * emits `round-complete` with a RoundResult when a round ends. It never
@@ -43,7 +45,13 @@ export interface GameSummary {
 }
 
 export interface GameModule<S extends GameSettings = GameSettings> {
+  /** must equal the folder name in src/games/ */
   id: string
+  /**
+   * Position in the home menu, lowest first. Use steps of 10 so a new game can
+   * slot in between two others without renumbering. Must be unique.
+   */
+  order: number
   name: string
   tagline: string
   /** which memory skill it trains (shown in the menu) */
@@ -52,6 +60,16 @@ export interface GameModule<S extends GameSettings = GameSettings> {
   settingsFields: SettingField[]
   component: AsyncComponentLoader
   summarize(rounds: RoundRecord[]): GameSummary
+}
+
+/**
+ * Declares a game module. It returns its argument unchanged; it exists so the
+ * settings type `S` is inferred from `defaultSettings` and checked everywhere.
+ *
+ *   export default defineGame({ id: 'my-game', order: 130, ... })
+ */
+export function defineGame<S extends GameSettings>(module: GameModule<S>): GameModule<S> {
+  return module
 }
 
 /**

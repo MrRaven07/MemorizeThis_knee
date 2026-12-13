@@ -1,14 +1,9 @@
-import type { GameModule } from '@/games/types'
-import {
-  SEQUENCE_DEFAULTS,
-  SEQUENCE_FIELDS,
-  SEQUENCE_ID,
-  summarizeSequence,
-  type SequenceSettings,
-} from './logic'
+import { defineGame } from '@/games/types'
+import { SEQUENCE_DEFAULTS, SEQUENCE_FIELDS, SEQUENCE_ID, summarizeSequence } from './logic'
 
-export const sequence: GameModule<SequenceSettings> = {
+export default defineGame({
   id: SEQUENCE_ID,
+  order: 90,
   name: 'Sequence',
   tagline: 'Colours and tones in a sequence that grows by one each step.',
   trains: 'Sequence span — chunking and storing a growing sequence',
@@ -16,4 +11,4 @@ export const sequence: GameModule<SequenceSettings> = {
   settingsFields: SEQUENCE_FIELDS,
   component: () => import('./SequenceGame.vue'),
   summarize: summarizeSequence,
-}
+})

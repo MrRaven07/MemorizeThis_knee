@@ -1,14 +1,9 @@
-import type { GameModule } from '@/games/types'
-import {
-  N_BACK_DEFAULTS,
-  N_BACK_FIELDS,
-  N_BACK_ID,
-  summarizeNBack,
-  type NBackSettings,
-} from './logic'
+import { defineGame } from '@/games/types'
+import { N_BACK_DEFAULTS, N_BACK_FIELDS, N_BACK_ID, summarizeNBack } from './logic'
 
-export const nBack: GameModule<NBackSettings> = {
+export default defineGame({
   id: N_BACK_ID,
+  order: 70,
   name: 'N-Back',
   tagline: 'Press when the item matches the one N steps back.',
   trains: 'Working memory — holding and updating the last N items',
@@ -16,4 +11,4 @@ export const nBack: GameModule<NBackSettings> = {
   settingsFields: N_BACK_FIELDS,
   component: () => import('./NBackGame.vue'),
   summarize: summarizeNBack,
-}
+})

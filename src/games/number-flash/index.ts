@@ -1,14 +1,14 @@
-import type { GameModule } from '@/games/types'
+import { defineGame } from '@/games/types'
 import {
   NUMBER_FLASH_DEFAULTS,
   NUMBER_FLASH_FIELDS,
   NUMBER_FLASH_ID,
   summarizeNumberFlash,
-  type NumberFlashSettings,
 } from './logic'
 
-export const numberFlash: GameModule<NumberFlashSettings> = {
+export default defineGame({
   id: NUMBER_FLASH_ID,
+  order: 20,
   name: 'Number Flash',
   tagline: 'A short number flashes. Type it back — it grows as you improve.',
   trains: 'Fast encoding of short digit sequences (digit span)',
@@ -16,4 +16,4 @@ export const numberFlash: GameModule<NumberFlashSettings> = {
   settingsFields: NUMBER_FLASH_FIELDS,
   component: () => import('./NumberFlashGame.vue'),
   summarize: summarizeNumberFlash,
-}
+})

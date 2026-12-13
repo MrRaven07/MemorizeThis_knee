@@ -1,14 +1,9 @@
-import type { GameModule } from '@/games/types'
-import {
-  PLATES_DEFAULTS,
-  PLATES_FIELDS,
-  PLATES_ID,
-  summarizePlates,
-  type PlatesSettings,
-} from './logic'
+import { defineGame } from '@/games/types'
+import { PLATES_DEFAULTS, PLATES_FIELDS, PLATES_ID, summarizePlates } from './logic'
 
-export const plates: GameModule<PlatesSettings> = {
+export default defineGame({
   id: PLATES_ID,
+  order: 30,
   name: 'License Plates',
   tagline: 'Memorize the plates, then type them back.',
   trains: 'Encoding mixed letter/digit chunks at a glance',
@@ -16,4 +11,4 @@ export const plates: GameModule<PlatesSettings> = {
   settingsFields: PLATES_FIELDS,
   component: () => import('./PlatesGame.vue'),
   summarize: summarizePlates,
-}
+})

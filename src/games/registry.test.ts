@@ -1,22 +1,26 @@
 import { describe, expect, it } from 'vitest'
 import { games, getGame } from './registry'
 
+// Every folder directly under src/games/ (found from the files inside it).
+// Each one must be a game: an index.ts with `export default defineGame(...)`.
+const gameFolders = [
+  ...new Set(Object.keys(import.meta.glob('./*/*')).map((path) => path.split('/')[1]!)),
+]
+
 describe('registry', () => {
-  it('lists the games in menu order', () => {
-    expect(games.map((g) => g.id)).toEqual([
-      'long-number',
-      'number-flash',
-      'plates',
-      'maze',
-      'card-match',
-      'deck-memory',
-      'n-back',
-      'memory-grid',
-      'sequence',
-      'kims-game',
-      'quick-math',
-      'names-faces',
-    ])
+  it('every folder in src/games/ is a registered game (no list to edit)', () => {
+    expect(games.map((g) => g.id).sort()).toEqual([...gameFolders].sort())
+  })
+
+  it('each game id equals its folder name', () => {
+    for (const g of games) expect(gameFolders).toContain(g.id)
+  })
+
+  it('lists the games in menu order, with unique order values', () => {
+    const orders = games.map((g) => g.order)
+    expect(orders).toEqual([...orders].sort((a, b) => a - b))
+    expect(new Set(orders).size).toBe(orders.length)
+    for (const o of orders) expect(Number.isFinite(o)).toBe(true)
   })
 
   it('ids are unique and resolvable', () => {

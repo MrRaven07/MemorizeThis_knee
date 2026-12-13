@@ -1,14 +1,14 @@
-import type { GameModule } from '@/games/types'
+import { defineGame } from '@/games/types'
 import {
   DECK_MEMORY_DEFAULTS,
   DECK_MEMORY_FIELDS,
   DECK_MEMORY_ID,
   summarizeDeckMemory,
-  type DeckMemorySettings,
 } from './logic'
 
-export const deckMemory: GameModule<DeckMemorySettings> = {
+export default defineGame({
   id: DECK_MEMORY_ID,
+  order: 60,
   name: 'Deck Memory',
   tagline: 'Memorize the order of shuffled playing cards, then rebuild it.',
   trains: 'Memorizing card sequences — the memory-sport classic (PAO + memory palace)',
@@ -16,4 +16,4 @@ export const deckMemory: GameModule<DeckMemorySettings> = {
   settingsFields: DECK_MEMORY_FIELDS,
   component: () => import('./DeckMemoryGame.vue'),
   summarize: summarizeDeckMemory,
-}
+})

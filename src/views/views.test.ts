@@ -8,7 +8,7 @@ import { routes } from '@/router'
 import { useCountdown } from '@/core/timing/useCountdown'
 import { appStorage } from '@/core/storage/persist'
 import type { GameModule } from '@/games/types'
-import { longNumber } from '@/games/long-number'
+import longNumber from '@/games/long-number'
 import { useSessionStore } from '@/stores/session'
 import { useStatsStore } from '@/stores/stats'
 
@@ -72,6 +72,7 @@ function fakeModule(id: string, component: unknown): GameModule {
     id,
     name: `Game ${id}`,
     tagline: 'A fake game',
+    order: 0,
     trains: 'nothing',
     defaultSettings: { n: 3 },
     settingsFields: [{ key: 'n', label: 'N', type: 'number', min: 1, max: 9 }],
