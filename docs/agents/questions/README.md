@@ -52,3 +52,5 @@ What changes in the build depending on the answer.
 | 014 | N-Back module | answered |
 | 015 | Memory Grid and Quick Math modules | answered |
 | 016 | Names & Faces module | answered |
+| 017 | Kim's Game module | answered |
+| 018 | Sequence (Simon-style) module | answered |
