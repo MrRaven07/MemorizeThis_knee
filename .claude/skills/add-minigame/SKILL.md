@@ -13,11 +13,14 @@ Every game is a self-contained module plugged into a shared core. If you need to
 
 Read `docs/agents/context/memory-theory.md`. Write down which memory skill the game trains and how its difficulty should scale. If the spec or plan for this game leaves a gap, ask the manager agent (question file first).
 
-## 1. Branch
+## 1. Branch and scaffold
 
 ```bash
 git switch -c feat/<game-id>
+npm run new:game -- <game-id> "<Display Name>"
 ```
+
+The scaffold (`scripts/new-game.mjs`, templates in `scripts/templates/game/`) creates `src/games/<game-id>/` with `index.ts`, `logic.ts`, `logic.test.ts` and `<Name>Game.vue`: a tiny working "memorize digits, type them back" game that follows every rule below. It is **already registered** and on the home menu, and its tests and the smoke test pass. Replace the starter logic and screen with the real game, test first.
 
 ## 2. Logic first (TDD), in `src/games/<game-id>/logic.ts`
 
@@ -45,10 +48,11 @@ Contract (`src/games/types.ts`):
 
 Component test (`<Name>Game.test.ts`): dispatch keys on `document.body` with `bubbles: true`; **unmount every mounted wrapper in `afterEach`** (otherwise earlier games' key listeners react in later tests); fake timers with `toFake: ['setTimeout','clearTimeout','requestAnimationFrame','cancelAnimationFrame','performance','Date']`, a seeded `rng`, a full round, skip/Esc precedence, and settings changed mid-round.
 
-## 4. Register it
+## 4. Registration (nothing to edit)
 
-- `src/games/<game-id>/index.ts` exports `const <game>: GameModule<Settings>` with `id`, `name`, `tagline`, `trains`, `defaultSettings`, `settingsFields`, `component: () => import('./<Name>Game.vue')` and `summarize`.
-- Add it to the `games` array in `src/games/registry.ts`, in menu order.
+- `src/games/<game-id>/index.ts` has `export default defineGame({ id, order, name, tagline, trains, defaultSettings, settingsFields, component: () => import('./<Name>Game.vue'), summarize })`. The scaffold wrote it; fill in `tagline` and `trains`.
+- `id` must equal the folder name. `order` is the home-menu position (lowest first, steps of 10). The scaffold puts the game last; pick a free number between two games to place it elsewhere.
+- `src/games/registry.ts` finds every `src/games/*/index.ts` by itself (`import.meta.glob`). **Don't edit `registry.ts` or `registry.test.ts`**. The registry test fails if a folder isn't a valid game, an id doesn't match its folder, or two games share an `order`.
 
 ## 5. Verify, then commit and push
 

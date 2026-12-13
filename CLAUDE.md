@@ -5,7 +5,7 @@ A **memory gym**: minigames that train memory palace / art of memory techniques 
 - Approved design: `docs/agents/specs/2026-11-10-vue-rewrite-design.md`
 - Future modules: `docs/agents/backlog.md`. Plans: `docs/agents/plans/`. Questions and answers: `docs/agents/questions/`.
 - Context: `docs/agents/context/architecture.md` (how pieces connect, saved data keys), `docs/agents/context/memory-theory.md` (the theory each game trains). Decisions: `docs/agents/decisions/log.md`.
-- Adding a game: follow the `add-minigame` skill (`.claude/skills/add-minigame/SKILL.md`); worked example `src/games/long-number/`.
+- Adding a game: `npm run new:game -- <id> "<Name>"` scaffolds a working, already-registered game; then follow the `add-minigame` skill (`.claude/skills/add-minigame/SKILL.md`). Worked example: `src/games/long-number/`.
 - Adding a name country (Names & Faces): follow the `add-name-country` skill (`.claude/skills/add-name-country/SKILL.md`); worked example `src/games/names-faces/names/ro.ts`.
 - Adding a license plate country: follow the `add-plate-country` skill (`.claude/skills/add-plate-country/SKILL.md`); worked example `src/games/plates/formats/ro.ts`.
 
@@ -18,6 +18,7 @@ npx vitest run           # all tests once (npm run test:unit = watch mode)
 npm run type-check       # vue-tsc, strict
 npm run lint             # oxlint + eslint (auto-fix)
 npm run build            # type-check + production build to dist/
+npm run new:game -- <id> "<Name>"   # scaffold a new game (scripts/new-game.mjs)
 ```
 
 A task is done only when `npx vitest run && npm run type-check && npm run lint && npm run build` is all green.
@@ -36,9 +37,9 @@ src/
     format.ts    formatDuration
   games/
     types.ts     GameModule contract, RoundResult, SettingField
-    registry.ts  the list of games (the only place a game is registered)
+    registry.ts  finds every <id>/index.ts automatically (import.meta.glob), sorted by `order`; never edit it to add a game
     settings.ts  sanitizeSettings
-    <id>/        one folder per game: logic.ts (+ logic.test.ts), <Name>Game.vue, index.ts
+    <id>/        one folder per game: logic.ts (+ logic.test.ts), <Name>Game.vue, index.ts (`export default defineGame({...})`)
   features/
     major/     Major System flashcards (not a GameModule): parse, export, deck ops, selection, scheduler, stats, panels
   stores/      Pinia: session, settings, stats, decks
