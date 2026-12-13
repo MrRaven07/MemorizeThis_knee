@@ -26,6 +26,7 @@ MemorizeThis trains the classical **art of memory**. Players already carry their
 | **Kim's Game** | Rapid visual encoding of many objects and their places; the missing variant trains noticing change | 10 → 20 objects over 11 levels; in the missing mode 1 → 3 objects are taken away; viewing time scales with the object count |
 | **Quick Math** | *Not a memory technique:* a working-memory drill (holding operands and carries) under time pressure | Number ranges grow over 10 levels while the required answers per minute fall (20 → 6) |
 | **Names & Faces** | Linking a name to a face: pick a striking feature, turn the name into an image, join them | Faces per round 3 → 20; first names, or first + last |
+| **Sequence** | Sequence span: chunking and storing a serial sequence that grows by one item per step, cumulatively, for hundreds of steps | Grows inside the run (+1 item per step until the first mistake); playback speeds up 15 ms per step down to 250 ms; optional start length / start from best − 3 |
 | **Major System Flashcards** | Instant digit↔word recall of the player's own code | Box system (priority queue): misses come back sooner |
 
 ## PAO and Speed Cards
@@ -43,6 +44,10 @@ A memory-sport discipline and an everyday skill. The classic method has three st
 ## Kim's Game
 
 **Kim's Game** comes from Rudyard Kipling's novel *Kim* (1901), where the boy hero is trained as a spy by memorizing a tray of jewels and trinkets after a short look. Scouts and sniper courses still use it to train fast, accurate observation. The trick is not to stare but to encode: link each object to its place on the tray (the tray becomes a mini memory palace with 20 loci) or chain the objects into a quick story. The **list** mode checks that every object was encoded; the picker shows the real objects among as many distractors, so guessing or tapping everything scores low. The **what's missing** mode brings the tray back in the same places with a few objects gone, which trains noticing change: the player has to compare the tray in front of them with the one in their head, place by place.
+
+## Sequence span (Sequence)
+
+A Simon-style task is a **serial, cumulative span test**: the same sequence comes back each step with one more item, and it must be repeated in order. It's like digit span, but the material builds up, so the player must keep the whole sequence across many repetitions instead of a fresh list each round. Raw working memory gives out after about 7 ± 2 items. Runs beyond that only work with technique: **chunking** pads into groups of 3–4 (a group of pad colours or tones becomes one "word"), or **mapping pads to digits** (each pad has a number) and encoding the digits with the Major System as images along a palace route, adding one image per new chunk. That's why the game supports runs of hundreds of steps, a start length and "start from best − 3": a strong player trains the long end, not the easy first steps. Playback speeds up with length, which trains fast encoding, and the tones-only mode removes the visual channel.
 
 ## Design guidance for new games
 
