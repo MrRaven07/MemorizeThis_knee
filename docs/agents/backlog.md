@@ -6,6 +6,7 @@ Ideas the owner wants built. Each one becomes a plan in `plans/` and a ruling in
 |---|--------|-----------------|--------|------|--------|
 | 1 | **Kim's Game** (`kims-game`) | "A tray of 10–20 objects appears, then disappears. The player lists them all, or says which one went missing. This is a classic scout and sniper exercise." | merged | [plan 15](plans/2026-11-18-plan-15-kims-game.md) · [questions/017](questions/017-kims-game.md) | `feat/kims-game` |
 | 2 | **Simon-style Sequence** (`sequence`) | "Colors or tones that grow longer each round. The scope is to make it for many many rounds." | merged | [plan 16](plans/2026-11-18-plan-16-simon-sequence.md) · [questions/018](questions/018-simon-sequence.md) · [030](questions/030-sequence-builder-calls.md) | `feat/simon-sequence` |
+| 3 | **Word List** (`word-list`) | Roadmap: "Word lists" | pushed | [plan 17](plans/2026-12-25-plan-17-word-list.md) · [questions/031](questions/031-word-list.md) | `feat/word-list` |
 
 Status values: `idea` → `planned` → `in progress` → `pushed` (waiting for the owner to merge) → `merged`.
 

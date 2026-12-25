@@ -56,3 +56,4 @@ What changes in the build depending on the answer.
 | 018 | Sequence (Simon-style) module | answered |
 | 019 | Kim's Game: small builder calls | answered (builder, pending manager review) |
 | 030 | Sequence: builder calls (second Esc, timeout 1 s, items recalled) | answered (builder, pending manager review) |
+| 031 | Word List module | answered (builder, pending manager review) |

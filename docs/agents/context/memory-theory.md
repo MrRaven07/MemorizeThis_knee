@@ -26,6 +26,7 @@ MemorizeThis trains the classical **art of memory**. Players already carry their
 | **Kim's Game** | Rapid visual encoding of many objects and their places; the missing variant trains noticing change | 10 → 20 objects over 11 levels; in the missing mode 1 → 3 objects are taken away; viewing time scales with the object count |
 | **Quick Math** | *Not a memory technique:* a working-memory drill (holding operands and carries) under time pressure | Number ranges grow over 10 levels while the required answers per minute fall (20 → 6) |
 | **Names & Faces** | Linking a name to a face: pick a striking feature, turn the name into an image, join them | Faces per round 3 → 20; first names, or first + last |
+| **Word List** | The method of loci in its plainest form: one word → one image → one place, recalled in order | 5 → 50 words over 15 levels; study time per word is a setting |
 | **Sequence** | Sequence span: chunking and storing a serial sequence that grows by one item per step, cumulatively, for hundreds of steps | Grows inside the run (+1 item per step until the first mistake); playback speeds up 15 ms per step down to 250 ms; optional start length / start from best − 3 |
 | **Major System Flashcards** | Instant digit↔word recall of the player's own code | Box system (priority queue): misses come back sooner |
 
@@ -48,6 +49,10 @@ A memory-sport discipline and an everyday skill. The classic method has three st
 ## Sequence span (Sequence)
 
 A Simon-style task is a **serial, cumulative span test**: the same sequence comes back each step with one more item, and it must be repeated in order. It's like digit span, but the material builds up, so the player must keep the whole sequence across many repetitions instead of a fresh list each round. Raw working memory gives out after about 7 ± 2 items. Runs beyond that only work with technique: **chunking** pads into groups of 3–4 (a group of pad colours or tones becomes one "word"), or **mapping pads to digits** (each pad has a number) and encoding the digits with the Major System as images along a palace route, adding one image per new chunk. That's why the game supports runs of hundreds of steps, a start length and "start from best − 3": a strong player trains the long end, not the easy first steps. Playback speeds up with length, which trains fast encoding, and the tones-only mode removes the visual channel.
+
+## Word lists
+
+Remembering a list of unrelated words in order is the exercise the **method of loci** was first described with, and it's still a memory-sport discipline ("Random Words"). Every word is a concrete noun, so it already is an image: put each one at the next place on the route, let it do something striking there, then walk the route to read the list back. The order comes free with the route. That's why recall is ordered, and why a forgotten place costs only its own word.
 
 ## Design guidance for new games
 

@@ -41,6 +41,7 @@ npm run dev        # open the printed URL in your browser
 | **Kim's Game** | A tray of objects appears, then hides; name them all or spot the missing one | Rapid visual encoding |
 | **Quick Math** | Timed sprint of + − × ÷ mod problems | Working memory under load |
 | **Names & Faces** | Study faces with their names, then name every face | Linking names to faces |
+| **Word List** | Study a list of words (English or Romanian), then write it back in order | Images along a palace route |
 
 Plus **Major System flashcards** (your own number → word decks, CSV/JSON import), a **Stats** page with session summaries, day streaks and trend lines, and an **Android app** (Capacitor).
 
@@ -51,7 +52,7 @@ Not done yet: a visual polish pass.
 Games plug themselves in. There's no list to edit:
 
 ```bash
-npm run new:game -- word-list "Word List"   # creates src/games/word-list/, already on the home menu
+npm run new:game -- my-game "My Game"   # creates src/games/my-game/, already on the home menu
 ```
 
 You get a small working game (logic, tests, screen) to replace with your own. Details: [docs/BUILD.md § Adding a game](docs/BUILD.md#7-adding-a-game) and `.claude/skills/add-minigame/SKILL.md`.
