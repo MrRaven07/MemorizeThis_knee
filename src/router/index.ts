@@ -5,7 +5,7 @@ import { useDecksStore } from '@/stores/decks'
 import { useSessionStore } from '@/stores/session'
 
 export const routes: RouteRecordRaw[] = [
-  { path: '/', name: 'home', component: HomeView },
+  { path: '/', name: 'home', component: HomeView, meta: { wide: true } },
   {
     path: '/play/:gameId',
     name: 'play',

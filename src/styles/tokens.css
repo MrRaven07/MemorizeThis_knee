@@ -16,6 +16,13 @@
   --danger-dim: #2d1214;
   --warning: #d29922;
 
+  /* home page sections: icon tint only, every section also has a heading */
+  --section-numbers: #79c0ff;
+  --section-words: #ffa657;
+  --section-places: #7ee787;
+  --section-sequences: #d2a8ff;
+  --section-modules: #e3b341;
+
   /* card symbols (Card Match) — shapes differ too, colour is only extra help */
   --sym-1: #7ee787;
   --sym-2: #79c0ff;

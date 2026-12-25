@@ -13,6 +13,8 @@ import {
 export default defineGame({
   id: __CONST___ID,
   order: __ORDER__,
+  category: 'numbers', // the home page section, see src/games/categories.ts
+  icon: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4l3 2', // a 24×24 outline (SVG path)
   name: '__NAME__',
   tagline: 'TODO: one short line for the home tile.',
   trains: 'TODO: which memory skill this trains',

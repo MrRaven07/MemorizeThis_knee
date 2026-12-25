@@ -50,7 +50,7 @@ Component test (`<Name>Game.test.ts`): dispatch keys on `document.body` with `bu
 
 ## 4. Registration (nothing to edit)
 
-- `src/games/<game-id>/index.ts` has `export default defineGame({ id, order, name, tagline, trains, defaultSettings, settingsFields, component: () => import('./<Name>Game.vue'), summarize })`. The scaffold wrote it; fill in `tagline` and `trains`.
+- `src/games/<game-id>/index.ts` has `export default defineGame({ id, order, category, icon, name, tagline, trains, defaultSettings, settingsFields, component: () => import('./<Name>Game.vue'), summarize })`. The scaffold wrote it; fill in `category` (the home page section, `src/games/categories.ts`), `icon` (24×24 outline, SVG path data), `tagline` and `trains`.
 - `id` must equal the folder name. `order` is the home-menu position (lowest first, steps of 10). The scaffold puts the game last; pick a free number between two games to place it elsewhere.
 - `src/games/registry.ts` finds every `src/games/*/index.ts` by itself (`import.meta.glob`). **Don't edit `registry.ts` or `registry.test.ts`**. The registry test fails if a folder isn't a valid game, an id doesn't match its folder, or two games share an `order`.
 

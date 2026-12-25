@@ -73,6 +73,8 @@ function fakeModule(id: string, component: unknown): GameModule {
     name: `Game ${id}`,
     tagline: 'A fake game',
     order: 0,
+    category: 'places',
+    icon: 'M0 0h1',
     trains: 'nothing',
     defaultSettings: { n: 3 },
     settingsFields: [{ key: 'n', label: 'N', type: 'number', min: 1, max: 9 }],
@@ -108,6 +110,51 @@ describe('views', () => {
     expect(w.text()).toContain('Game fake')
     expect(w.text()).toContain('played 0')
     expect(w.find('a[href$="/play/fake"]').exists()).toBe(true)
+  })
+
+  it('Home groups games into sections and leaves empty sections out', async () => {
+    mockGames.push(fakeModule('fake', EmitsRound))
+    const { w } = await mountAt('/')
+    expect(w.findAll('h2').map((h) => h.text())).toEqual([
+      'Games',
+      'Your modules',
+      'What you’ve retained',
+    ])
+    expect(w.findAll('.games h3').map((h) => h.text())).toEqual(['Places and patterns'])
+  })
+
+  it('Home offers to continue the last game and lists records once there are rounds', async () => {
+    mockGames.push(fakeModule('fake', EmitsRound))
+    const first = await mountAt('/')
+    expect(first.w.find('.continue').exists()).toBe(false)
+    expect(first.w.find('.retained').text()).toContain('Play a few rounds')
+    first.w.unmount()
+    useStatsStore().recordRound('fake', {
+      success: true,
+      level: null,
+      accuracy: 0.8,
+      durationMs: 5,
+      metrics: {},
+    })
+    const { w } = await mountAt('/')
+    expect(w.find('.continue').text()).toContain('Game fake')
+    expect(w.find('.continue').attributes('href')).toContain('/play/fake')
+    expect(w.find('.retained').text()).toContain('80%')
+    expect(w.find('.records').text()).toContain('played 1')
+  })
+
+  it('Home lists only games with a passed round as records', async () => {
+    mockGames.push(fakeModule('fake', EmitsRound))
+    useStatsStore().recordRound('fake', {
+      success: false,
+      level: null,
+      accuracy: 0.5,
+      durationMs: 5,
+      metrics: {},
+    })
+    const { w } = await mountAt('/')
+    expect(w.find('.records').exists()).toBe(false)
+    expect(w.find('.retained').text()).toContain('50%')
   })
 
   it('Home says when there are no games', async () => {

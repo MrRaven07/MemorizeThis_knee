@@ -179,6 +179,8 @@ const pad: { dir: Dir; cls: string }[] = [
 }
 .pad button {
   height: 3rem;
+  padding: 0;
+  white-space: nowrap;
   font-size: var(--text-lg);
   touch-action: manipulation;
 }

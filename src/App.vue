@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { RouterView } from 'vue-router'
+import { RouterView, useRoute } from 'vue-router'
+
+const route = useRoute()
 </script>
 
 <template>
-  <main class="app">
+  <main class="app" :class="{ wide: route.meta.wide }">
     <RouterView />
   </main>
 </template>
@@ -17,5 +19,9 @@ import { RouterView } from 'vue-router'
   min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
+}
+/* overview pages use the space of a big screen; games stay narrow */
+.app.wide {
+  max-width: 68rem;
 }
 </style>

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { GAME_CATEGORIES } from './categories'
 import { games, getGame } from './registry'
 
 // Every folder directly under src/games/ (found from the files inside it).
@@ -27,6 +28,14 @@ describe('registry', () => {
     const ids = games.map((g) => g.id)
     expect(new Set(ids).size).toBe(ids.length)
     for (const id of ids) expect(getGame(id)?.id).toBe(id)
+  })
+
+  it('every game belongs to a known home page section and has an icon', () => {
+    const known = GAME_CATEGORIES.map((c) => c.id)
+    for (const g of games) {
+      expect(known).toContain(g.category)
+      expect(g.icon).toMatch(/^M/)
+    }
   })
 
   it('every module has defaults that match its fields', () => {

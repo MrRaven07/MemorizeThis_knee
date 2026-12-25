@@ -1,4 +1,5 @@
 import type { AsyncComponentLoader } from 'vue'
+import type { GameCategory } from './categories'
 
 /**
  * The contract every minigame implements. A game is a folder in src/games/<id>/
@@ -52,6 +53,10 @@ export interface GameModule<S extends GameSettings = GameSettings> {
    * slot in between two others without renumbering. Must be unique.
    */
   order: number
+  /** the home page section it belongs to (src/games/categories.ts) */
+  category: GameCategory
+  /** SVG path data for a 24×24 outline icon */
+  icon: string
   name: string
   tagline: string
   /** which memory skill it trains (shown in the menu) */
@@ -66,7 +71,7 @@ export interface GameModule<S extends GameSettings = GameSettings> {
  * Declares a game module. It returns its argument unchanged; it exists so the
  * settings type `S` is inferred from `defaultSettings` and checked everywhere.
  *
- *   export default defineGame({ id: 'my-game', order: 130, ... })
+ *   export default defineGame({ id: 'my-game', order: 130, category: 'words', ... })
  */
 export function defineGame<S extends GameSettings>(module: GameModule<S>): GameModule<S> {
   return module

@@ -13,6 +13,8 @@ import {
 export default defineGame({
   id: PHONE_NUMBERS_ID,
   order: 25,
+  category: 'numbers',
+  icon: 'M7 3h10v18H7zM11 18h2',
   name: 'Phone Numbers',
   tagline: 'Phone numbers appear for a few seconds, then type them back.',
   trains: 'Chunking digits into images, for numbers you meet every day',

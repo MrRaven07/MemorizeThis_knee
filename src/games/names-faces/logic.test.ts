@@ -144,7 +144,8 @@ describe('names & faces logic', () => {
     expect(generateFaces(createRng(4), 400)).toHaveLength(400)
   })
 
-  it('a surname never equals the first name', () => {
+  // 300 seeds take 3-6 s on a busy machine, too close to the default 5 s limit
+  it('a surname never equals the first name', { timeout: 20_000 }, () => {
     const problems: string[] = []
     for (let seed = 0; seed < 300; seed++) {
       const rng = createRng(seed)

@@ -48,7 +48,7 @@ flowchart TD
 
 ## Flow of one round
 
-1. `registry.ts` collects every `src/games/<id>/index.ts` (its default `defineGame({...})` export) with `import.meta.glob` and sorts the list by `order`. No game is listed by hand. `HomeView` lists `games` from the registry. Each tile's headline is `module.summarize(stats.roundsFor(id))`.
+1. `registry.ts` collects every `src/games/<id>/index.ts` (its default `defineGame({...})` export) with `import.meta.glob` and sorts the list by `order`. No game is listed by hand. `HomeView` groups `games` from the registry into sections by their `category` (`src/games/categories.ts`), and gets its week strip, records and card counts from the pure helpers in `src/features/home/overview.ts`. Each tile's headline is `module.summarize(stats.roundsFor(id))`.
 2. `/play/:gameId` opens `GameView`. The router guard redirects unknown ids home.
 3. `GameView` puts the game's async component inside `GameShell`. The shell calls `session.beginActivity(gameId)` on mount and `endActivity()` on unmount.
 4. The game snapshots `settings`, runs its phases with `useCountdown`, scores with core helpers, and emits `round-complete`.

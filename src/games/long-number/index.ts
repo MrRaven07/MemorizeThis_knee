@@ -4,6 +4,8 @@ import { LONG_NUMBER_DEFAULTS, LONG_NUMBER_FIELDS, summarizeLongNumber } from '.
 export default defineGame({
   id: 'long-number',
   order: 10,
+  category: 'numbers',
+  icon: 'M5 9h15M4 15h15M10 4 8 20M16 4l-2 16',
   name: 'Long Number',
   tagline: 'Memorize one long number, then type it back.',
   trains: 'Chunking and memory-palace placement of long digit strings',
