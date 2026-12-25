@@ -47,3 +47,4 @@ Short, dated entries: what was decided, and why. Add newest at the bottom.
 ## 2026-12-25
 
 - **Word List** (roadmap: "word lists"). Rules in questions/031: a numbered list of concrete nouns, ordered recall with one field per word, empty fields dropped before `alignSequences` so a skipped word costs one word, 5 → 50 words over 15 levels, three zones as in Names & Faces. Word sets are pluggable (`src/games/word-list/words/`); English and Romanian first.
+- **Phone Numbers** (owner's request). Rules in questions/032: Romanian numbers written with +40 by default (national 07… is a setting), 15 levels that each set a number of phones and a time for each, shown all together or one by one. The country code is printed, not scored. Any usual way of typing the number is accepted. Every digit must be right to pass, as in License Plates. Countries are pluggable (`src/games/phone-numbers/formats/`, skill `add-phone-country`). Menu order 25, next to the other number games.

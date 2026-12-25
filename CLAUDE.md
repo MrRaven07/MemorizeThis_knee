@@ -7,6 +7,7 @@ A **memory gym**: minigames that train memory palace / art of memory techniques 
 - Context: `docs/agents/context/architecture.md` (how pieces connect, saved data keys), `docs/agents/context/memory-theory.md` (the theory each game trains). Decisions: `docs/agents/decisions/log.md`.
 - Adding a game: `npm run new:game -- <id> "<Name>"` scaffolds a working, already-registered game; then follow the `add-minigame` skill (`.claude/skills/add-minigame/SKILL.md`). Worked example: `src/games/long-number/`.
 - Adding a name country (Names & Faces): follow the `add-name-country` skill (`.claude/skills/add-name-country/SKILL.md`); worked example `src/games/names-faces/names/ro.ts`.
+- Adding a phone number country: follow the `add-phone-country` skill (`.claude/skills/add-phone-country/SKILL.md`); worked example `src/games/phone-numbers/formats/ro.ts`.
 - Adding a license plate country: follow the `add-plate-country` skill (`.claude/skills/add-plate-country/SKILL.md`); worked example `src/games/plates/formats/ro.ts`.
 
 ## Commands

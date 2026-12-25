@@ -17,6 +17,7 @@ MemorizeThis trains the classical **art of memory**. Players already carry their
 |--------|--------|-----------------------|
 | **Long Number** | Chunking and placing digit groups along a palace route; long encoding sessions | Player-chosen length and time (not adaptive) |
 | **Number Flash** | Fast encoding of short sequences; digit span | Staircase on length: +1–2 digits after 3–5 right in a row, −1 per miss; display time grows a little per digit |
+| **Phone Numbers** | Chunking a 9-digit number into images, and keeping several numbers apart | 1 → 10 phones over 15 levels, with a set time for each phone (12 s → 6 s) |
 | **License Plates** | Encoding mixed letter/digit chunks seen in the wild, at different sizes | More plates at once, varied sizes, less time; tilt later |
 | **Maze** | Spatial memory and route encoding (the route *is* a palace walk) | Grid size and spike count grow; viewing time can shrink |
 | **Card Match** | Spatial location memory; separating memory failure from luck | Grid size grows; preview time can be 0 |

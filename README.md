@@ -31,6 +31,7 @@ npm run dev        # open the printed URL in your browser
 |------|-------------|----------------|
 | **Long Number** | Memorize one long number, then type it back | Chunking, memory-palace placement |
 | **Number Flash** | A short number flashes; it grows as you improve | Digit span |
+| **Phone Numbers** | Phone numbers appear for a few seconds, then type them back (Romania, +40; more countries pluggable) | Chunking everyday numbers |
 | **License Plates** | Memorize realistic plates (Romania; more countries pluggable) | Mixed letter/digit chunks |
 | **Maze** | See a maze with spikes, then type the route (WASD / 1234) | Spatial memory, routes |
 | **Card Match** | Find the pairs in the fewest moves | Spatial location memory |
