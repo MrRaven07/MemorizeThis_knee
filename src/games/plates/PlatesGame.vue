@@ -52,6 +52,7 @@ let recallStartedAt = 0
 let resultShownAt = 0
 
 const format = computed(() => getPlateFormat(round.value.country))
+const blank = computed(() => answers.value.every((a) => a.trim() === ''))
 const info = computed(() => levelInfo(level.value))
 
 onMounted(() => emit('level', level.value))
@@ -76,8 +77,8 @@ function onInputSubmit(i: number) {
   if (!current.value) return
   if (i < current.value.plates.length - 1) {
     inputs.value[i + 1]?.focus() // synchronously, so phone keyboards stay open
-  } else {
-    submit()
+  } else if (!blank.value) {
+    submit() // Enter on empty answers is most likely a slip
   }
 }
 
@@ -166,7 +167,9 @@ useGameKeys((e) => {
           @submit="onInputSubmit(i)"
         />
       </div>
-      <button type="button" class="primary finish" @click="submit">Check</button>
+      <button type="button" class="primary finish" @click="submit">
+        {{ blank ? 'Give up' : 'Check' }}
+      </button>
     </template>
 
     <template v-else-if="current && score && change">

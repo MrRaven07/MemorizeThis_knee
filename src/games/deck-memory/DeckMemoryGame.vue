@@ -99,7 +99,7 @@ function clear() {
 function onCodesEnter(e: KeyboardEvent) {
   if (e.repeat) return // a held Enter must not submit a half-built answer
   if (codesText.value.trim() === '') {
-    check()
+    if (answer.value.length > 0) check() // Enter with no cards is most likely a slip
     return
   }
   const r = parseCodes(codesText.value, new Set(answer.value))

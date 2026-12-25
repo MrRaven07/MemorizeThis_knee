@@ -48,6 +48,7 @@ const change = ref<{ from: number; to: number; streak: number; upAfter: number }
 let recallStartedAt = 0
 let resultShownAt = 0
 
+const blank = computed(() => answer.value.trim() === '')
 const elapsedMs = computed(() =>
   schedule.value ? schedule.value.hideAtMs - countdown.remainingMs.value : 0,
 )
@@ -101,6 +102,11 @@ function submit() {
   emit('level', after.level)
 }
 
+/** Enter on an empty answer is most likely a slip, so it doesn't cost the round. */
+function onEnter() {
+  if (!blank.value) submit()
+}
+
 useGameKeys((e) => {
   if (e.key === 'Escape' && phase.value === 'show') {
     e.preventDefault() // tell GameShell not to quit
@@ -138,8 +144,10 @@ useGameKeys((e) => {
     </template>
 
     <template v-else-if="phase === 'recall'">
-      <RecallInput v-model="answer" :label="`Type the ${target.length} digits`" @submit="submit" />
-      <button type="button" class="primary finish" @click="submit">Check</button>
+      <RecallInput v-model="answer" :label="`Type the ${target.length} digits`" @submit="onEnter" />
+      <button type="button" class="primary finish" @click="submit">
+        {{ blank ? 'Give up' : 'Check' }}
+      </button>
     </template>
 
     <template v-else-if="result && change">

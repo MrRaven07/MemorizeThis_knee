@@ -112,14 +112,14 @@ describe('NumberFlashGame', () => {
 
   it('a wrong answer levels down', async () => {
     const { w } = setup()
-    await playRound(w, 'xxxx')
+    await playRound(w, '0')
     expect(w.emitted('level')!.at(-1)).toEqual([3])
     expect(w.text()).toContain('4 → 3')
   })
 
   it('ignores Enter for 300 ms and repeats', async () => {
     const { w } = setup()
-    await playRound(w, 'xxxx')
+    await playRound(w, '0')
     vi.advanceTimersByTime(100)
     press('Enter')
     await flushPromises()

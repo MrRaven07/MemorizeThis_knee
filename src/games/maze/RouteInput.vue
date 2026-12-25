@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import { computed, onMounted, useTemplateRef } from 'vue'
+import { computed, onMounted, ref, useTemplateRef } from 'vue'
+import { filterField } from '@/core/keyboard/filterField'
 import { DIR_ARROW, KEYMAPS, parseRoute, type Dir, type MazeKeys } from './logic'
 
 /**
- * Type a route with WASD or 1234. Other characters are dropped as you type.
+ * Type a route with WASD or 1234. Other keys do nothing, and a note says so.
+ * Arrow keys are blocked: they would move the caret, and the next moves would
+ * land in the middle of the route.
  * The pad works by touch and never steals focus from the input.
  */
 const props = withDefaults(
@@ -22,28 +25,32 @@ const keyFor = computed(() => {
 })
 const moves = computed(() => parseRoute(props.modelValue, props.keys))
 
-function filter(raw: string): string {
-  const map = KEYMAPS[props.keys]
-  return Array.from(raw.toLowerCase())
-    .filter((ch) => ch in map)
-    .join('')
-}
+/** the last key was not a move */
+const rejected = ref(false)
+const keyNames = computed(() => Object.keys(KEYMAPS[props.keys]).join(' ').toUpperCase())
 
 function onInput(e: Event) {
-  const el = e.target as HTMLInputElement
-  const clean = filter(el.value)
-  el.value = clean
-  emit('update:modelValue', clean)
+  const { value, dropped } = filterField(
+    e.target as HTMLInputElement,
+    (ch) => ch.toLowerCase() in KEYMAPS[props.keys],
+    props.maxMoves,
+  )
+  rejected.value = dropped && value.length < props.maxMoves
+  emit('update:modelValue', value.toLowerCase())
 }
 
 function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Enter') {
     e.preventDefault()
-    emit('submit')
+    if (!e.repeat) emit('submit')
+  } else if (e.key.startsWith('Arrow')) {
+    e.preventDefault()
+    rejected.value = true
   }
 }
 
 function add(d: Dir) {
+  rejected.value = false
   if (props.modelValue.length >= props.maxMoves) return
   emit('update:modelValue', props.modelValue + keyFor.value[d])
 }
@@ -78,6 +85,9 @@ const pad: { dir: Dir; cls: string }[] = [
         @keydown="onKeydown"
       />
     </label>
+    <p class="note" role="status">
+      <template v-if="rejected">Only {{ keyNames }} count</template>
+    </p>
     <p class="arrows mono" aria-live="polite">
       <span v-for="(m, i) in moves" :key="i" class="arrow">{{ DIR_ARROW[m] }}</span>
       <span v-if="moves.length === 0" class="muted">no moves yet</span>
@@ -139,6 +149,12 @@ const pad: { dir: Dir; cls: string }[] = [
   letter-spacing: 0.15em;
   text-align: center;
   padding: var(--space-3);
+}
+.note {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--warning);
 }
 .arrows {
   min-height: 1.75rem;

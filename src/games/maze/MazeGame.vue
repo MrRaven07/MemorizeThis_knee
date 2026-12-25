@@ -21,6 +21,7 @@ import {
   MAZE_STAIRCASE,
   mazeStaircase,
   mazeLevelInfo,
+  mazeProgress,
   mazeViewMs,
   parseRoute,
   simulateRoute,
@@ -79,6 +80,13 @@ const legend = computed(() =>
 )
 const replayPath = computed(() => sim.value?.path.slice(0, shownSteps.value) ?? [])
 
+/** Where a route ended without a failing cell to mark: too short, or off the edge. */
+const stoppedAt = computed(() => {
+  const s = sim.value
+  if (!s || !replayDone.value || (s.outcome !== 'short' && s.outcome !== 'outside')) return null
+  return s.path.at(-1) ?? null
+})
+
 onMounted(() => emit('level', level.value))
 
 function reducedMotion(): boolean {
@@ -123,7 +131,6 @@ async function playReplay(s: Simulation) {
 function submit() {
   if (phase.value !== 'recall' || !maze.value) return
   const s = simulateRoute(maze.value, parseRoute(route.value, keys.value))
-  const best = bfsPath(maze.value)?.length ?? 1
   const win = s.outcome === 'win'
   const before = stats.getStaircase(MAZE_ID, mazeStaircase(round.value))
   const after = stepStaircase(before, mazeStaircase(round.value), win)
@@ -138,7 +145,7 @@ function submit() {
   emit('round-complete', {
     success: win,
     level: before.level,
-    accuracy: win ? 1 : Math.min(1, (s.path.length - 1) / best),
+    accuracy: mazeProgress(maze.value, s.path),
     durationMs: Math.round(performance.now() - recallStartedAt),
     metrics: {
       size: lv.size,
@@ -150,6 +157,11 @@ function submit() {
   level.value = after.level
   emit('level', after.level)
   void playReplay(s)
+}
+
+/** Enter with no moves is most likely a slip, so it doesn't cost the round. */
+function onEnter() {
+  if (route.value !== '') submit()
 }
 
 function showShortest() {
@@ -206,8 +218,9 @@ useGameKeys((e) => {
         v-model="route"
         :keys="keys"
         :max-moves="maze ? maze.size * maze.size * 2 : 200"
-        @submit="submit"
+        @submit="onEnter"
       />
+      <button v-if="route === ''" type="button" class="give-up" @click="submit">Give up</button>
     </template>
 
     <template v-else-if="maze && sim && change">
@@ -215,7 +228,7 @@ useGameKeys((e) => {
         :maze="maze"
         :path="replayPath"
         :fail-at="replayDone ? sim.failAt : null"
-        :last-at="replayDone && sim.outcome === 'short' ? (sim.path.at(-1) ?? null) : null"
+        :last-at="stoppedAt"
         :highlight="hint"
       />
       <p class="verdict" :class="sim.outcome === 'win' ? 'ok' : 'bad'">

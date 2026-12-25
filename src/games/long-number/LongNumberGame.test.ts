@@ -100,7 +100,7 @@ describe('LongNumberGame', () => {
     expect(w.find('.number').text()).toHaveLength(4)
     await w.find('button.skip').trigger('click')
     await flushPromises()
-    await w.find('input').trigger('keydown', { key: 'Enter' })
+    await w.find('button.finish').trigger('click')
     await w.find('button.again').trigger('click')
     expect(w.find('.number').text()).toHaveLength(8)
   })

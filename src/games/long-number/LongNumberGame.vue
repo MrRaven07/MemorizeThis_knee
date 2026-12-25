@@ -20,6 +20,9 @@ const rng = props.rng ?? createRng()
 const countdown = useCountdown()
 /** recall time, excluding a hidden tab */
 const recallTime = useActiveTime()
+/** Enter on the result screen is ignored this long, so the submit Enter can't skip it. */
+const RESULT_ENTER_GUARD_MS = 300
+let resultShownAt = 0
 
 const phase = ref<Phase>('ready')
 /** Settings snapshot for the current round — changes apply next round. */
@@ -29,6 +32,7 @@ const answer = ref('')
 const result = ref<AlignResult | null>(null)
 
 const shown = computed(() => (phase.value === 'ready' ? props.settings : round.value))
+const blank = computed(() => answer.value.trim() === '')
 const totalDigits = computed(() => shown.value.groups * shown.value.digitsPerGroup)
 const displayNumber = computed(() => formatGroups(groups.value, round.value.separateGroups))
 
@@ -60,6 +64,7 @@ function finish() {
   const r = scoreLongNumber(groups.value, answer.value)
   result.value = r
   phase.value = 'result'
+  resultShownAt = performance.now()
   emit('round-complete', {
     success: r.exact,
     level: null,
@@ -67,6 +72,11 @@ function finish() {
     durationMs: Math.round(recallTime.stop()),
     metrics: { length: r.expectedLength, correct: r.correct },
   })
+}
+
+/** Enter on an empty answer is most likely a slip, so it doesn't cost the round. */
+function onEnter() {
+  if (!blank.value) finish()
 }
 
 function skip() {
@@ -79,6 +89,8 @@ useGameKeys((e) => {
     skip()
   } else if (e.key === 'Enter' && (phase.value === 'ready' || phase.value === 'result')) {
     e.preventDefault()
+    if (phase.value === 'result' && performance.now() - resultShownAt < RESULT_ENTER_GUARD_MS)
+      return
     start()
   }
 })
@@ -112,9 +124,11 @@ useGameKeys((e) => {
       <RecallInput
         v-model="answer"
         :label="`Type the ${round.groups * round.digitsPerGroup} digits`"
-        @submit="finish"
+        @submit="onEnter"
       />
-      <button type="button" class="primary finish" @click="finish">Finish</button>
+      <button type="button" class="primary finish" @click="finish">
+        {{ blank ? 'Give up' : 'Finish' }}
+      </button>
     </template>
 
     <template v-else-if="result">

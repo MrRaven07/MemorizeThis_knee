@@ -116,7 +116,7 @@ export function normalizePlateInput(input: string): string {
   return input
     .normalize('NFC')
     .toUpperCase()
-    .replace(/[\s\p{Pd}]+/gu, '') // spaces and any dash
+    .replace(/[^\p{L}\p{N}]+/gu, '') // spaces, dashes, any punctuation
 }
 
 export interface PlatesScore {

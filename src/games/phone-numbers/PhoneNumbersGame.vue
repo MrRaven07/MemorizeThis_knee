@@ -53,6 +53,7 @@ let recallStartedAt = 0
 let resultShownAt = 0
 
 const format = computed(() => getPhoneFormat(round.value.country))
+const blank = computed(() => answers.value.every((a) => a.trim() === ''))
 const single = computed(() => round.value.display === 'single')
 const intro = computed(() => ({
   phones: phoneLevelInfo(level.value).phones,
@@ -102,7 +103,7 @@ function skip() {
 function onInputSubmit(i: number) {
   if (i < phones.value.length - 1)
     inputs.value[i + 1]?.focus() // synchronously, so phone keyboards stay open
-  else check()
+  else if (!blank.value) check() // Enter on empty answers is most likely a slip
 }
 
 function check() {
@@ -183,6 +184,7 @@ useGameKeys((e) => {
           <RecallInput
             :ref="(el) => (inputs[i] = el as { focus(): void } | null)"
             v-model="answers[i]!"
+            accept="phone"
             :label="`Phone ${i + 1}`"
             :autofocus="i === 0"
             :enterkeyhint="i < phones.length - 1 ? 'next' : 'done'"
@@ -190,7 +192,9 @@ useGameKeys((e) => {
           />
         </div>
       </div>
-      <button type="button" class="primary check" @click="check">Check</button>
+      <button type="button" class="primary check" @click="check">
+        {{ blank ? 'Give up' : 'Check' }}
+      </button>
     </template>
 
     <template v-else-if="score && change">

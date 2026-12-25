@@ -97,6 +97,7 @@ describe('WordListGame', () => {
     expect(document.activeElement).toBe(inputs[2]!.element)
     await inputs[2]!.trigger('keydown', { key: 'ArrowUp' })
     expect(document.activeElement).toBe(inputs[1]!.element)
+    await inputs[4]!.setValue('something')
     await inputs[4]!.trigger('keydown', { key: 'Enter', repeat: true })
     expect(w.emitted('round-complete')).toBeUndefined()
     await inputs[4]!.trigger('keydown', { key: 'Enter' })

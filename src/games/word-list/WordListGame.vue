@@ -45,6 +45,7 @@ let viewMs = 0
 let recallStartedAt = 0
 let resultShownAt = 0
 
+const blank = computed(() => answers.value.every((a) => a.trim() === ''))
 const zone = computed(() => wlOutcome(score.value?.accuracy ?? 0))
 
 /** One row per compared word; `pos` is its place in the list (extra words have none). */
@@ -96,8 +97,9 @@ function onInputKey(e: KeyboardEvent, i: number) {
   if (e.key === 'Enter') {
     e.preventDefault()
     if (e.repeat) return
-    if (i === words.value.length - 1) check()
-    else inputs.value[i + 1]?.focus()
+    if (i === words.value.length - 1) {
+      if (!blank.value) check() // Enter on empty answers is most likely a slip
+    } else inputs.value[i + 1]?.focus()
   } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     e.preventDefault()
     inputs.value[i + (e.key === 'ArrowDown' ? 1 : -1)]?.focus()
@@ -188,7 +190,9 @@ useGameKeys((e) => {
           />
         </li>
       </ol>
-      <button type="button" class="primary check" @click="check">Check</button>
+      <button type="button" class="primary check" @click="check">
+        {{ blank ? 'Give up' : 'Check' }}
+      </button>
       <p class="hint muted">Enter = next · leave empty what you can't recall</p>
     </template>
 

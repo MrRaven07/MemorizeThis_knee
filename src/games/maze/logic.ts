@@ -138,6 +138,18 @@ export function bfsPath(maze: Maze): Dir[] | null {
   return null
 }
 
+/**
+ * How close a route got to the end, 0..1: the closest cell it reached, measured
+ * in steps left. Pacing back and forth earns nothing.
+ */
+export function mazeProgress(maze: Maze, path: readonly Pos[]): number {
+  const left = (p: Pos) => bfsPath({ ...maze, start: p })?.length ?? Infinity
+  const total = left(maze.start)
+  if (total === 0 || total === Infinity) return 0
+  const cells = new Map(path.map((p) => [p.y * maze.size + p.x, p]))
+  return (total - Math.min(total, ...[...cells.values()].map(left))) / total
+}
+
 export function parseRoute(text: string, keys: MazeKeys): Dir[] {
   const map = KEYMAPS[keys]
   return Array.from(text.toLowerCase()).flatMap((ch) => (map[ch] ? [map[ch]] : []))
